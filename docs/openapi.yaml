@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: TRADER 555 AI API
+  version: 2.0.0
+  description: Multi-market AI trading analytics, deterministic risk validation, isolated paper execution, and worker API.
+paths:
+  /api/v1/system/health:
+    get:
+      summary: System health, market providers, and worker status
+  /api/v1/markets/overview:
+    get:
+      summary: Aggregated overview across Forex, Crypto, Stocks, Commodities, and Indices
+  /api/v1/instruments:
+    get:
+      summary: Instrument specification registry
+  /api/v1/market-data/quotes:
+    get:
+      summary: Latest market quotes with explicit data quality status
+  /api/v1/market-data/candles:
+    get:
+      summary: OHLCV candles and calculated technical indicator snapshot
+  /api/v1/ai/analyze:
+    post:
+      summary: Run Gemini AI analysis grounded strictly in calculated indicators (Auth required)
+  /api/v1/risk/evaluate:
+    post:
+      summary: Deterministic 12-rule risk engine pre-trade validation (Auth required)
+  /api/v1/paper/execute:
+    post:
+      summary: Execute isolated PAPER order with idempotency guard (Auth required)
+  /api/v1/backtests/run:
+    post:
+      summary: Execute historical backtest with fees, spread, slippage, walk-forward, and Monte Carlo (Auth required)
+  /api/v1/workers:
+    get:
+      summary: Retrieve server-side automated paper worker status (Auth required)
+  /api/v1/workers/sync:
+    post:
+      summary: Sync a bot definition with the automated paper worker (Auth required)
+  /api/v1/workers/{botId}/control:
+    post:
+      summary: Start, pause, stop, or halt a specific worker bot (Auth required)
+  /api/v1/risk/emergency:
+    post:
+      summary: Trigger emergency level 0-3 lockout (Auth required)
+  /api/v1/brokers/{connId}/credentials:
+    post:
+      summary: Encrypt and store sandbox broker credentials using AES-256-GCM (Auth required)
+    delete:
+      summary: Revoke stored encrypted credentials (Auth required)
+  /api/v1/admin/overview:
+    get:
+      summary: Administrator telemetry overview (Admin RBAC required)

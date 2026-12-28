@@ -1,0 +1,380 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile and trading configuration stored under strict owner/admin isolation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["USER", "READ_ONLY", "ADMIN", "SUPER_ADMIN"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "jurisdiction": { "type": "string", "maxLength": 64 },
+        "riskDisclosureAccepted": { "type": "boolean" },
+        "operatingMode": { "type": "string", "enum": ["MANUAL", "AUTOMATED", "HYBRID"] },
+        "marketModes": { "type": "object" },
+        "notificationPrefs": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "status", "riskDisclosureAccepted", "operatingMode", "createdAt", "updatedAt"]
+    },
+    "PaperAccount": {
+      "title": "Paper Account",
+      "description": "Isolated virtual brokerage account locked to PAPER environment.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "environment": { "type": "string", "enum": ["PAPER"] },
+        "currency": { "type": "string", "maxLength": 8 },
+        "startingBalance": { "type": "number" },
+        "availableBalance": { "type": "number" },
+        "equity": { "type": "number" },
+        "realizedPnl": { "type": "number" },
+        "unrealizedPnl": { "type": "number" },
+        "dailyPnl": { "type": "number" },
+        "peakEquity": { "type": "number" },
+        "maxDrawdownPct": { "type": "number" },
+        "totalTrades": { "type": "number" },
+        "winningTrades": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "LOCKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "environment", "currency", "startingBalance", "availableBalance", "equity", "status", "createdAt", "updatedAt"]
+    },
+    "PaperOrder": {
+      "title": "Paper Order",
+      "description": "Simulated paper order record with idempotency key and full execution cost breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "environment": { "type": "string", "enum": ["PAPER"] },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "side": { "type": "string", "enum": ["BUY", "SELL"] },
+        "orderType": { "type": "string", "enum": ["MARKET", "LIMIT", "STOP", "STOP_LIMIT"] },
+        "quantity": { "type": "number" },
+        "requestedPrice": { "type": "number" },
+        "fillPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "fee": { "type": "number" },
+        "spreadCost": { "type": "number" },
+        "slippageCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "FILLED", "PARTIALLY_FILLED", "CANCELLED", "REJECTED"] },
+        "source": { "type": "string", "enum": ["MANUAL", "AUTOMATED", "HYBRID"] },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "strategyId": { "type": "string", "maxLength": 128 },
+        "signalId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "accountId", "idempotencyKey", "environment", "symbol", "marketCategory", "side", "orderType", "quantity", "status", "source", "createdAt", "updatedAt"]
+    },
+    "PaperPosition": {
+      "title": "Paper Position",
+      "description": "Open or closed paper position isolated to a user paper account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "environment": { "type": "string", "enum": ["PAPER"] },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "side": { "type": "string", "enum": ["BUY", "SELL"] },
+        "quantity": { "type": "number" },
+        "entryPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "unrealizedPnl": { "type": "number" },
+        "realizedPnl": { "type": "number" },
+        "feesPaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "closeReason": { "type": "string", "maxLength": 64 },
+        "openedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "accountId", "environment", "symbol", "marketCategory", "side", "quantity", "entryPrice", "status", "openedAt", "updatedAt"]
+    },
+    "PaperTransaction": {
+      "title": "Paper Transaction",
+      "description": "Immutable append-only ledger transaction for paper account reconciliation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["DEPOSIT", "FEE", "REALIZED_PNL", "SPREAD", "SLIPPAGE", "RESET"] },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "accountId", "type", "amount", "balanceAfter", "currency", "description", "createdAt"]
+    },
+    "RiskProfile": {
+      "title": "Risk Profile",
+      "description": "Deterministic risk control rules enforcing capital protection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "riskPerTradePct": { "type": "number" },
+        "dailyLossLimitPct": { "type": "number" },
+        "weeklyLossLimitPct": { "type": "number" },
+        "maxDrawdownPct": { "type": "number" },
+        "maxConcurrentPositions": { "type": "number" },
+        "maxExposurePct": { "type": "number" },
+        "maxSpreadBps": { "type": "number" },
+        "requireStopLoss": { "type": "boolean" },
+        "emergencyPolicy": { "type": "string", "enum": ["HOLD_EXISTING", "CLOSE_WITH_CONFIRMATION", "TIGHTEN_STOPS"] },
+        "emergencyLevel": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "riskPerTradePct", "dailyLossLimitPct", "maxDrawdownPct", "maxConcurrentPositions", "requireStopLoss", "emergencyPolicy", "emergencyLevel", "updatedAt"]
+    },
+    "Strategy": {
+      "title": "Strategy",
+      "description": "Configurable multi-market trading strategy definition.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "templateType": { "type": "string", "maxLength": 64 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "symbols": { "type": "array" },
+        "timeframe": { "type": "string", "enum": ["M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1"] },
+        "executionMode": { "type": "string", "enum": ["MANUAL", "AUTOMATED", "HYBRID"] },
+        "stopLossPct": { "type": "number" },
+        "takeProfitPct": { "type": "number" },
+        "riskPerTradePct": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "templateType", "marketCategory", "timeframe", "executionMode", "active", "createdAt", "updatedAt"]
+    },
+    "BacktestRun": {
+      "title": "Backtest Run",
+      "description": "Historical strategy simulation result summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "strategyName": { "type": "string", "maxLength": 100 },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "timeframe": { "type": "string", "maxLength": 8 },
+        "startingCapital": { "type": "number" },
+        "finalEquity": { "type": "number" },
+        "netReturnPct": { "type": "number" },
+        "totalTrades": { "type": "number" },
+        "winRate": { "type": "number" },
+        "profitFactor": { "type": "number" },
+        "maxDrawdownPct": { "type": "number" },
+        "sharpeRatio": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "strategyName", "symbol", "marketCategory", "timeframe", "startingCapital", "netReturnPct", "totalTrades", "winRate", "createdAt"]
+    },
+    "AISignal": {
+      "title": "AI Signal",
+      "description": "AI analytical signal with technical rationale and risk validation state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "timeframe": { "type": "string", "maxLength": 8 },
+        "action": { "type": "string", "enum": ["BUY", "SELL", "HOLD"] },
+        "entryPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "confidence": { "type": "number" },
+        "riskReward": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["GENERATED", "RISK_APPROVED", "REJECTED", "EXPIRED", "EXECUTED", "CANCELLED"] },
+        "dataSource": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "symbol", "marketCategory", "timeframe", "action", "entryPrice", "confidence", "explanation", "status", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "Watchlist Item",
+      "description": "User favorite instrument.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "name": { "type": "string", "maxLength": 100 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "symbol", "name", "marketCategory", "createdAt"]
+    },
+    "BotInstance": {
+      "title": "Bot Instance",
+      "description": "Automated paper trading bot definition and heartbeat status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "strategyId": { "type": "string", "maxLength": 128 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "timeframe": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["RUNNING", "PAUSED", "STOPPED", "EMERGENCY_HALT"] },
+        "tradesExecuted": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "strategyId", "accountId", "marketCategory", "symbol", "timeframe", "status", "createdAt", "updatedAt"]
+    },
+    "BrokerConnection": {
+      "title": "Broker Connection",
+      "description": "Broker/exchange metadata without plaintext API keys.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "maxLength": 64 },
+        "label": { "type": "string", "maxLength": 80 },
+        "marketCategory": { "type": "string", "enum": ["FOREX", "CRYPTO", "STOCKS", "COMMODITIES", "INDICES"] },
+        "environment": { "type": "string", "enum": ["SANDBOX", "PAPER", "LIVE_DISABLED"] },
+        "status": { "type": "string", "enum": ["DISABLED", "CONNECTED", "ERROR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "provider", "label", "marketCategory", "environment", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app trading and risk event notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "CRITICAL", "SUCCESS"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "title", "message", "severity", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable audit record for security, risk, and execution actions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["AUTH", "RISK", "ORDER", "EXECUTION", "EMERGENCY", "ADMIN", "STRATEGY", "BROKER"] },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "category", "details", "createdAt"]
+    },
+    "SystemSetting": {
+      "title": "System Setting",
+      "description": "Admin-managed global defaults and market flags.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 64 },
+        "enabledMarkets": { "type": "object" },
+        "defaultRiskPerTradePct": { "type": "number" },
+        "defaultDailyLossLimitPct": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "maintenanceMode", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "User help and support request.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Strictly isolated user profile and PII."
+    },
+    "/users/{userId}/paperAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/PaperAccount" },
+      "description": "Paper trading accounts isolated to PAPER environment."
+    },
+    "/users/{userId}/paperOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PaperOrder" },
+      "description": "Simulated paper orders with idempotency keys."
+    },
+    "/users/{userId}/paperPositions/{positionId}": {
+      "schema": { "$ref": "#/entities/PaperPosition" },
+      "description": "Open and closed paper positions."
+    },
+    "/users/{userId}/paperTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaperTransaction" },
+      "description": "Immutable append-only ledger entries."
+    },
+    "/users/{userId}/riskProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/RiskProfile" },
+      "description": "Deterministic risk control settings."
+    },
+    "/users/{userId}/strategies/{strategyId}": {
+      "schema": { "$ref": "#/entities/Strategy" },
+      "description": "User strategies and templates."
+    },
+    "/users/{userId}/backtests/{backtestId}": {
+      "schema": { "$ref": "#/entities/BacktestRun" },
+      "description": "Persistent backtest run summaries."
+    },
+    "/users/{userId}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/AISignal" },
+      "description": "AI candidate signals and validation states."
+    },
+    "/users/{userId}/watchlist/{symbolKey}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User favorite symbols."
+    },
+    "/users/{userId}/bots/{botId}": {
+      "schema": { "$ref": "#/entities/BotInstance" },
+      "description": "Automated paper trading bot instances."
+    },
+    "/users/{userId}/brokerConnections/{connId}": {
+      "schema": { "$ref": "#/entities/BrokerConnection" },
+      "description": "Broker metadata without plaintext secrets."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Admin-managed global settings."
+    },
+    "/users/{userId}/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "User help and support tickets."
+    }
+  }
+}

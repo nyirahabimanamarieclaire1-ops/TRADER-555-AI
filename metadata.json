@@ -1,0 +1,6 @@
+{
+  "name": "TRADER 555 AI",
+  "description": "Multi-market AI trading platform for Forex, Crypto, Stocks, Commodities, and Indices with technical indicators, deterministic risk management, automated paper trading, strategy laboratory, backtesting, and real-time WebSocket analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

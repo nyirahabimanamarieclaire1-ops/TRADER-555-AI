@@ -1,0 +1,1639 @@
+# TRADER 555 AI
+# ULTIMATE MASTER DEVELOPMENT PROMPT
+## Complete Multi-Market Artificial Intelligence Trading Platform
+
+**Version:** 2.0 – Complete Development Specification  
+**Product:** TRADER 555 AI  
+**Platform:** Web application  
+**Development environment:** Google AI Studio  
+**Operating modes:** Automated, Manual and Hybrid  
+**Initial trading environment:** Paper Trading  
+**Markets:** Forex, Cryptocurrency, Stocks, Commodities and Indices  
+**Architecture:** Full-stack, multi-user, modular, API-driven and scalable.
+
+---
+
+# PART 1 — PROJECT VISION
+
+## 1.1 What you are building
+
+Build TRADER 555 AI, a complete AI-powered financial trading platform that brings five different financial markets into one unified application.
+
+The system must allow users to:
+
+1. Monitor multiple financial markets.
+2. Analyze market movements using AI.
+3. Generate BUY, SELL and HOLD signals.
+4. Execute trades automatically.
+5. Execute trades manually.
+6. Combine manual and automated trading.
+7. Create custom trading strategies.
+8. Backtest strategies using historical data.
+9. Practice trading without real money.
+10. Connect supported brokers and exchanges.
+11. Monitor multiple trading accounts.
+12. Manage portfolio performance.
+13. Control trading risks.
+14. Receive notifications.
+15. Review complete trading history.
+
+The system must be designed as a real software product, not a mockup, static dashboard, HTML demonstration or simulated frontend.
+
+## 1.2 Product objectives
+
+Build a platform with:
+
+- Professional user interface.
+- Real database.
+- Functional backend.
+- Independent trading execution service.
+- AI analysis services.
+- Multiple market integrations.
+- Secure user authentication.
+- Administrator dashboard.
+- Automated trading worker.
+- Manual trading interface.
+- Historical testing.
+- Paper trading.
+- Deployment infrastructure.
+
+## 1.3 Product philosophy
+
+The system must prioritize:
+
+1. Capital protection.
+2. Reliable execution.
+3. Accurate market data.
+4. Transparent trading decisions.
+5. Security.
+6. Performance.
+7. Scalability.
+8. User control.
+
+Never promise guaranteed profits.
+
+---
+
+# PART 2 — FIVE MARKET ECOSYSTEM
+
+## 2.1 Forex market
+
+Create a dedicated Forex module.
+
+Initial instruments:
+- EUR/USD
+- GBP/USD
+- USD/JPY
+- USD/CHF
+- USD/CAD
+- AUD/USD
+- NZD/USD
+- EUR/JPY
+- GBP/JPY
+
+Features:
+- Currency pair monitoring.
+- Exchange rate analysis.
+- Spread monitoring.
+- Pip calculations.
+- Lot-size calculations.
+- Forex position sizing.
+- Market session detection.
+- Economic calendar.
+- Forex-specific risk management.
+- Forex trading strategies.
+
+Support:
+- M1
+- M5
+- M15
+- M30
+- H1
+- H4
+- D1
+- W1
+
+## 2.2 Cryptocurrency market
+
+Initial instruments:
+- BTC/USDT
+- ETH/USDT
+- SOL/USDT
+- BNB/USDT
+- XRP/USDT
+- ADA/USDT
+- DOGE/USDT
+- LTC/USDT
+
+Features:
+- Spot market monitoring.
+- Exchange price comparison.
+- Volume analysis.
+- Volatility monitoring.
+- Crypto-specific indicators.
+- Exchange-specific order rules.
+- Trading fee calculations.
+- Position management.
+- Crypto risk management.
+
+Do not implement leveraged derivatives unless the connected provider supports them and the user explicitly enables them.
+
+## 2.3 Stock market
+
+Initial watchlist:
+- AAPL
+- MSFT
+- NVDA
+- AMZN
+- GOOGL
+- META
+- TSLA
+- JPM
+- AMD
+- NFLX
+
+Features:
+- Stock price monitoring.
+- Volume analysis.
+- Corporate event awareness.
+- Earnings calendar.
+- Market opening and closing times.
+- Stock-specific order sizing.
+- Fractional shares where supported.
+- Stock portfolio management.
+
+## 2.4 Commodities market
+
+Initial instruments:
+- Gold
+- Silver
+- Crude Oil
+- Natural Gas
+- Copper
+
+Features:
+- Commodity price monitoring.
+- Volatility analysis.
+- Trend detection.
+- Commodity-specific market hours.
+- Contract specification management.
+- Expiry and rollover awareness.
+- Commodity risk calculations.
+
+Distinguish between physical commodities, exchange-traded futures and broker-provided CFDs.
+
+## 2.5 Indices market
+
+Initial instruments:
+- S&P 500
+- NASDAQ 100
+- Dow Jones
+- DAX 40
+- FTSE 100
+- Nikkei 225
+
+Features:
+- Index trend analysis.
+- Market session detection.
+- Volatility monitoring.
+- Technical analysis.
+- Index-specific instrument specifications.
+- Index exposure monitoring.
+
+Do not assume that a displayed index value is directly tradable. Identify the actual supported instrument, such as an ETF, futures contract or CFD.
+
+---
+
+# PART 3 — USER INTERFACE AND EXPERIENCE
+
+## 3.1 Overall interface
+
+Create a premium institutional-style trading interface.
+
+Design characteristics:
+- Dark navy and black background.
+- Professional financial dashboard.
+- Green for positive movement.
+- Red for negative movement.
+- Blue for primary actions.
+- Clear typography.
+- Professional data tables.
+- Interactive charts.
+- Responsive layout.
+- Consistent spacing.
+- Fast navigation.
+- Accessible controls.
+
+Do not overcrowd the dashboard.
+
+## 3.2 Main sidebar
+
+Create these navigation sections:
+
+**MAIN**
+1. Overview
+2. Markets
+3. Watchlist
+4. AI Intelligence
+5. Trading Signals
+
+**TRADING**
+6. Automated Trading
+7. Manual Trading
+8. Hybrid Trading
+9. Open Positions
+10. Pending Orders
+11. Trade History
+
+**INTELLIGENCE**
+12. AI Analysis
+13. Strategies
+14. Strategy Laboratory
+15. Backtesting
+16. Market News
+17. Economic Calendar
+
+**PORTFOLIO**
+18. My Portfolio
+19. Account Balances
+20. Performance Analytics
+21. Risk Management
+
+**SYSTEM**
+22. Notifications
+23. Broker Connections
+24. API Integrations
+25. Settings
+26. Help and Support
+
+Administrator pages must be separate and permission-protected.
+
+## 3.3 Main overview dashboard
+
+Create the following cards:
+
+- Total account balance.
+- Available balance.
+- Total equity.
+- Daily profit/loss.
+- Monthly profit/loss.
+- Total open positions.
+- Total executed trades.
+- Winning percentage.
+- Maximum drawdown.
+- Active trading bots.
+
+Add:
+- Equity curve.
+- Portfolio allocation chart.
+- Market performance chart.
+- Recent trading activity.
+- Latest AI signals.
+- Active market overview.
+- Trading system health.
+
+All values must come from the backend.
+
+## 3.4 Markets page
+
+Create five market tabs:
+
+FOREX | CRYPTO | STOCKS | COMMODITIES | INDICES
+
+Each tab must show:
+
+- Instrument.
+- Symbol.
+- Latest price.
+- Price change.
+- Percentage change.
+- Trading volume where available.
+- Spread where available.
+- Market status.
+- Last update.
+- Favorite/watchlist control.
+
+Include:
+- Search.
+- Sorting.
+- Filtering.
+- Instrument details.
+- Interactive price chart.
+
+## 3.5 Instrument details page
+
+When a user selects an instrument, open a detailed trading workspace.
+
+Display:
+- Instrument name.
+- Symbol.
+- Asset category.
+- Current price.
+- Daily high and low.
+- Historical chart.
+- Technical indicators.
+- AI market analysis.
+- Trading signals.
+- Open positions.
+- Order book where supported.
+- Market news.
+- Instrument specifications.
+
+Add BUY and SELL controls, subject to the user's operating mode and account permissions.
+
+---
+
+# PART 4 — AI INTELLIGENCE PLATFORM
+
+## 4.1 Central AI controller
+
+Create a central AI controller responsible for coordinating the analytical modules.
+
+The controller must:
+- Receive market data.
+- Identify the relevant asset class.
+- Select the appropriate analysis configuration.
+- Run technical calculations.
+- Evaluate market conditions.
+- Generate an analytical report.
+- Generate candidate trading signals.
+- Submit candidates to risk validation.
+- Record the decision.
+
+AI must not bypass deterministic risk controls.
+
+## 4.2 Technical analysis engine
+
+Implement these indicators mathematically and test their calculations.
+
+**Trend indicators**
+- EMA 9.
+- EMA 20.
+- EMA 50.
+- EMA 100.
+- EMA 200.
+- SMA 20.
+- SMA 50.
+- SMA 200.
+
+**Momentum indicators**
+- RSI.
+- MACD.
+- Stochastic oscillator.
+- CCI.
+- Williams %R.
+
+**Volatility indicators**
+- ATR.
+- Bollinger Bands.
+- Standard deviation.
+- Historical volatility.
+
+**Trend strength**
+- ADX.
+- Directional movement indicators.
+
+**Volume indicators**
+- OBV.
+- Volume moving average.
+- VWAP where data supports it.
+
+All indicators must have configurable periods and parameters.
+
+Handle insufficient historical data and missing candles safely.
+
+## 4.3 AI market interpretation
+
+For each instrument, generate:
+
+- Current trend.
+- Market direction.
+- Trend strength.
+- Volatility classification.
+- Momentum classification.
+- Support levels.
+- Resistance levels.
+- Potential entry areas.
+- Potential exit areas.
+- Relevant news.
+- Trading conditions.
+- Risk observations.
+
+Use actual market data.
+
+Every analytical report must include its data timestamp and analysis timeframe.
+
+## 4.4 Signal generation
+
+Each signal must contain:
+
+- Unique signal ID.
+- User or account ID.
+- Market category.
+- Instrument.
+- BUY, SELL or HOLD.
+- Entry reference price.
+- Suggested stop-loss.
+- Suggested take-profit.
+- Timeframe.
+- Strategy ID.
+- Signal confidence.
+- Risk/reward estimate.
+- Analysis explanation.
+- Market conditions.
+- Created timestamp.
+- Expiration timestamp.
+- Validation status.
+
+Signal statuses:
+
+- Pending analysis.
+- Generated.
+- Risk approved.
+- Rejected.
+- Expired.
+- Executed.
+- Cancelled.
+
+A signal is not an order.
+
+## 4.5 Machine learning
+
+Create a modular machine-learning framework.
+
+Allow future implementation of:
+- Trend classification.
+- Volatility prediction.
+- Pattern classification.
+- Market regime classification.
+- Anomaly detection.
+- Strategy performance prediction.
+
+Use time-ordered training and validation datasets.
+
+Prevent:
+- Look-ahead bias.
+- Data leakage.
+- Overfitting.
+- Training on future prices.
+- Misleading confidence scores.
+
+Do not train a model on a user's live account information without explicit authorization.
+
+## 4.6 AI explanation
+
+Every trading recommendation must explain:
+
+1. What the system detected.
+2. Which indicators support the decision.
+3. Which timeframe was analyzed.
+4. What market conditions were present.
+5. What could invalidate the signal.
+6. What the estimated risk is.
+7. Why the trade was approved or rejected.
+
+AI-generated explanations must reflect actual calculated values.
+
+---
+
+# PART 5 — TRADING EXECUTION SYSTEM
+
+## 5.1 Central order management system
+
+Create a unified order-management service.
+
+It must manage:
+- Order creation.
+- Order validation.
+- Order submission.
+- Order acknowledgements.
+- Partial executions.
+- Full executions.
+- Rejections.
+- Cancellations.
+- Position updates.
+- Trade closures.
+- Broker reconciliation.
+
+Use a consistent internal order model and translate it into each broker's supported order format.
+
+## 5.2 Order types
+
+Support when available:
+
+- Market order.
+- Limit order.
+- Stop order.
+- Stop-limit order.
+- Take-profit order.
+- Stop-loss order.
+- Trailing stop.
+
+Do not display unsupported order types as available for a particular instrument.
+
+## 5.3 Execution validation
+
+Before every order:
+
+1. Validate user permissions.
+2. Validate account status.
+3. Validate instrument.
+4. Validate market availability.
+5. Validate price freshness.
+6. Validate order quantity.
+7. Validate available funds.
+8. Calculate trading costs.
+9. Validate stop-loss.
+10. Validate exposure.
+11. Check duplicate order keys.
+12. Validate broker connection.
+
+If any critical check fails, reject the order and explain why.
+
+## 5.4 Automated execution
+
+Create an independent trading worker.
+
+Features:
+- Start.
+- Pause.
+- Resume.
+- Stop.
+- Restart.
+- Monitor.
+- Emergency shutdown.
+
+The worker must not depend on the browser remaining open.
+
+Use persistent job state and safe recovery.
+
+## 5.5 Manual execution
+
+Create an order ticket with:
+
+- Instrument selection.
+- BUY/SELL.
+- Order type.
+- Quantity.
+- Entry price.
+- Stop-loss.
+- Take-profit.
+- Estimated fees.
+- Estimated exposure.
+- Estimated loss if stop-loss is reached.
+- Confirmation button.
+
+Require user confirmation before submitting an order.
+
+## 5.6 Hybrid execution
+
+Allow users to configure:
+
+- Forex: automatic.
+- Crypto: manual.
+- Stocks: manual approval.
+- Commodities: automatic.
+- Indices: manual approval.
+
+These are configurable examples, not fixed requirements.
+
+Allow strategy-specific execution settings.
+
+---
+
+# PART 6 — ADVANCED RISK MANAGEMENT
+
+## 6.1 Risk engine
+
+Create a separate service that approves or rejects every proposed order.
+
+Initial paper defaults:
+
+- Risk per trade: 0.5%.
+- Daily loss limit: 2%.
+- Maximum drawdown: 5%.
+- Maximum concurrent positions: 5.
+- Maximum open exposure: Configurable.
+- Mandatory protective stop-loss.
+
+## 6.2 Position sizing
+
+Calculate quantity from:
+
+- Account equity.
+- Risk percentage.
+- Entry price.
+- Stop-loss distance.
+- Contract size.
+- Tick value.
+- Currency conversion.
+- Transaction fees.
+
+Use instrument-specific calculations.
+
+For simple linear instruments, the general principle is:
+
+Position size = Maximum permitted monetary risk / Monetary loss per unit at the stop.
+
+Do not use the same formula blindly for Forex lots, stock shares, crypto quantities and futures contracts.
+
+## 6.3 Risk protection
+
+Implement:
+- Daily loss protection.
+- Weekly loss protection.
+- Maximum drawdown protection.
+- Exposure limits.
+- Concentration limits.
+- Correlation monitoring.
+- Position limits.
+- Market volatility filters.
+- Spread filters.
+- Slippage filters.
+- Stale data protection.
+- Duplicate order protection.
+- Account equity protection.
+
+## 6.4 Emergency system
+
+Provide three levels:
+
+**Level 1: Pause**
+Stop creating new orders.
+
+**Level 2: Stop**
+Stop the trading worker and prevent further automated submissions.
+
+**Level 3: Emergency shutdown**
+Disable all new trading and apply the configured policy to existing positions.
+
+Do not silently liquidate positions during an emergency. Require a clear, preconfigured and auditable policy.
+
+---
+
+# PART 7 — PAPER TRADING ENGINE
+
+Develop a complete internal simulated brokerage system.
+
+## 7.1 Paper account
+
+Each user receives:
+- Starting virtual balance.
+- Available balance.
+- Equity.
+- Unrealized profit/loss.
+- Realized profit/loss.
+- Open positions.
+- Pending orders.
+- Trading history.
+
+Allow the user to configure a starting balance.
+
+Example starting balance: $10,000 virtual funds.
+
+This is a demonstration balance, not real money.
+
+## 7.2 Simulated execution
+
+Implement:
+- Market orders.
+- Limit orders.
+- Stop orders.
+- Stop-loss.
+- Take-profit.
+- Trading fees.
+- Spread.
+- Slippage.
+- Partial fills where applicable.
+- Position closure.
+
+The engine must use provider-sourced or clearly identified historical prices.
+
+## 7.3 Paper trading isolation
+
+Paper trading and live trading must be completely separated.
+
+Never:
+- Send a paper order to a live broker.
+- Mix simulated and actual balances.
+- Display paper profits as real profits.
+- Transfer simulated funds into real accounts.
+
+Use explicit account environment labels.
+
+---
+
+# PART 8 — STRATEGY MANAGEMENT
+
+## 8.1 Strategy creation
+
+Create a visual strategy builder.
+
+Users can define:
+- Strategy name.
+- Description.
+- Market.
+- Instruments.
+- Timeframes.
+- Indicators.
+- Indicator parameters.
+- Entry conditions.
+- Exit conditions.
+- Stop-loss.
+- Take-profit.
+- Position sizing.
+- Risk settings.
+- Operating mode.
+
+## 8.2 Strategy templates
+
+Include:
+
+1. EMA crossover.
+2. RSI reversal.
+3. MACD momentum.
+4. Bollinger Band reversal.
+5. Breakout trading.
+6. Trend following.
+7. Support and resistance.
+8. ATR-based strategy.
+9. Multi-timeframe confirmation.
+10. Volume-confirmation strategy.
+
+Make each strategy configurable.
+
+## 8.3 Strategy performance
+
+Display:
+- Number of trades.
+- Win rate.
+- Net return.
+- Profit factor.
+- Average profit.
+- Average loss.
+- Maximum drawdown.
+- Sharpe ratio.
+- Average duration.
+- Total trading costs.
+
+Allow comparison between strategies.
+
+---
+
+# PART 9 — BACKTESTING AND OPTIMIZATION
+
+Build a complete historical testing environment.
+
+Features:
+- Historical data selection.
+- Asset selection.
+- Strategy selection.
+- Timeframe selection.
+- Starting capital.
+- Commission settings.
+- Spread settings.
+- Slippage settings.
+- Position sizing.
+- Risk settings.
+- Test execution.
+
+Results:
+- Equity curve.
+- Drawdown curve.
+- Trade list.
+- Monthly returns.
+- Annual returns.
+- Win/loss distribution.
+- Performance statistics.
+
+Add:
+- Walk-forward testing.
+- Out-of-sample testing.
+- Parameter optimization.
+- Monte Carlo analysis.
+- Strategy comparison.
+
+Do not present historical performance as a guarantee of future results.
+
+---
+
+# PART 10 — PORTFOLIO AND ACCOUNT MANAGEMENT
+
+## 10.1 Multiple accounts
+
+Allow users to connect supported accounts from different providers.
+
+Display:
+- Provider.
+- Account name.
+- Account currency.
+- Account type.
+- Available balance.
+- Equity.
+- Account status.
+- Last synchronization time.
+
+## 10.2 Portfolio analytics
+
+Provide:
+- Total portfolio value.
+- Cash allocation.
+- Asset allocation.
+- Market exposure.
+- Currency exposure.
+- Unrealized P/L.
+- Realized P/L.
+- Daily performance.
+- Monthly performance.
+- Historical performance.
+
+Use timestamped exchange rates for cross-currency reporting.
+
+## 10.3 Account isolation
+
+Each account must have independent:
+- Positions.
+- Orders.
+- Risk configurations.
+- Strategies.
+- Execution settings.
+- Trading history.
+
+Never combine account permissions or balances without explicit authorization.
+
+---
+
+# PART 11 — MARKET DATA INFRASTRUCTURE
+
+## 11.1 Data provider architecture
+
+Build independent adapters for market data providers.
+
+Required capabilities:
+- Live quotes.
+- Historical candles.
+- Historical prices.
+- Trading volume.
+- Bid and ask.
+- Spreads where available.
+- Instrument details.
+- Market status.
+- Economic calendar.
+
+## 11.2 Provider management
+
+Create an administrator interface for:
+- Adding providers.
+- Configuring API keys.
+- Testing connections.
+- Viewing connection status.
+- Monitoring rate limits.
+- Viewing errors.
+- Selecting preferred data providers.
+
+## 11.3 Data quality
+
+Every price record should include:
+- Instrument.
+- Provider.
+- Bid.
+- Ask.
+- Last price.
+- Volume if available.
+- Timestamp.
+- Currency.
+- Data quality status.
+
+Implement:
+- Duplicate data detection.
+- Missing candle detection.
+- Outlier detection.
+- Stale quote detection.
+- Timezone normalization.
+- Provider reconciliation.
+
+Do not treat a delayed price as a live price.
+
+---
+
+# PART 12 — BROKER AND EXCHANGE CONNECTORS
+
+Build a modular adapter architecture.
+
+Initial connector targets:
+
+**Forex**
+- MetaTrader 5-compatible broker integration.
+- Broker-specific practice environment.
+
+**Crypto**
+- Supported exchange REST APIs.
+- Exchange WebSocket feeds.
+- Exchange sandbox environments where available.
+
+**Stocks**
+- Supported stock brokerage API.
+- Paper brokerage environment.
+
+**Commodities and indices**
+- Provider-specific broker or exchange integration.
+
+Every connector must implement:
+- Authentication.
+- Account information.
+- Instrument information.
+- Market prices.
+- Historical data.
+- Order placement.
+- Order cancellation.
+- Position retrieval.
+- Execution retrieval.
+- Connection health.
+
+Create a capability matrix so the platform knows which provider supports which instruments and order types.
+
+Do not fabricate provider responses.
+
+Do not hardcode credentials.
+
+Keep all broker connections disabled until configured and tested.
+
+---
+
+# PART 13 — NOTIFICATIONS AND COMMUNICATION
+
+Create an integrated notification center.
+
+Channels:
+- In-app.
+- Email.
+- Telegram, optional.
+
+Events:
+- New trading signal.
+- Approved trade.
+- Rejected trade.
+- Order execution.
+- Position opened.
+- Position closed.
+- Stop-loss.
+- Take-profit.
+- Daily loss threshold.
+- Drawdown threshold.
+- Bot paused.
+- Broker disconnected.
+- Market data error.
+- Security alert.
+
+Allow notification preferences per user.
+
+---
+
+# PART 14 — USER AUTHENTICATION AND SECURITY
+
+## 14.1 Registration
+
+Implement:
+- Registration.
+- Email verification.
+- Login.
+- Logout.
+- Password reset.
+- Session management.
+- Password hashing.
+- Account recovery.
+
+## 14.2 User roles
+
+Create:
+- Super Administrator.
+- Administrator.
+- Standard User.
+- Read-only User.
+
+Implement role-based access control.
+
+## 14.3 Security
+
+Implement:
+- HTTPS.
+- Secure cookies.
+- CSRF protection.
+- CORS restrictions.
+- Input validation.
+- Rate limiting.
+- SQL injection protection.
+- Encrypted broker credentials.
+- Secret management.
+- Audit logs.
+- Session expiry.
+- Secure backups.
+- Account isolation.
+
+Use a secrets manager or encrypted server-side storage for provider credentials.
+
+Never expose private keys to frontend JavaScript or AI prompts.
+
+## 14.4 User protection
+
+Users must be able to:
+- Disconnect a broker.
+- Revoke API credentials.
+- Disable automated trading.
+- Review trading activity.
+- Export account history.
+- Delete their account according to applicable retention requirements.
+
+---
+
+# PART 15 — ADMINISTRATOR CONTROL CENTER
+
+Create a comprehensive administrator application.
+
+## 15.1 Admin overview
+
+Display:
+- Total users.
+- Active users.
+- Suspended users.
+- Active paper accounts.
+- Active trading workers.
+- Connected providers.
+- System errors.
+- API performance.
+- Database health.
+
+## 15.2 User management
+
+Administrators can:
+- Search users.
+- View account status.
+- Activate users.
+- Suspend users.
+- Assign permissions.
+- Review security events.
+
+## 15.3 System management
+
+Administrators can:
+- Configure global settings.
+- Configure market availability.
+- Manage data providers.
+- Monitor workers.
+- Review failed jobs.
+- Manage strategy templates.
+- Configure default risk policies.
+- View audit records.
+
+Global risk settings must never silently override a user's active safety restrictions with less protective values.
+
+## 15.4 Admin security
+
+Require strong authentication.
+
+Log every sensitive administrator action.
+
+Do not permit administrators to access or withdraw user funds through the application.
+
+---
+
+# PART 16 — DATABASE DESIGN
+
+Create a fully normalized PostgreSQL database.
+
+Required tables:
+
+### Authentication
+- users
+- roles
+- permissions
+- user_roles
+- sessions
+- password_resets
+- email_verifications
+
+### Market data
+- market_categories
+- instruments
+- instrument_specifications
+- data_providers
+- provider_connections
+- market_quotes
+- market_candles
+- market_sessions
+
+### AI
+- ai_analyses
+- ai_signals
+- ai_signal_evaluations
+- ai_model_versions
+- ai_analysis_logs
+
+### Trading
+- broker_accounts
+- exchange_accounts
+- orders
+- order_events
+- executions
+- positions
+- trades
+- trade_fees
+
+### Paper trading
+- paper_accounts
+- paper_balances
+- paper_orders
+- paper_executions
+- paper_positions
+- paper_transactions
+
+### Strategies
+- strategies
+- strategy_versions
+- strategy_parameters
+- strategy_rules
+- strategy_assignments
+- strategy_performance
+
+### Risk
+- risk_profiles
+- risk_limits
+- risk_events
+- exposure_snapshots
+- emergency_events
+
+### Portfolio
+- portfolios
+- portfolio_accounts
+- portfolio_positions
+- portfolio_snapshots
+- currency_rates
+
+### Backtesting
+- backtest_jobs
+- backtest_datasets
+- backtest_results
+- backtest_trades
+- optimization_runs
+
+### Administration
+- notifications
+- notification_preferences
+- bot_instances
+- bot_activity_logs
+- system_settings
+- audit_logs
+- support_tickets
+
+Create all relationships, foreign keys, constraints, indexes and migrations.
+
+Use UTC timestamps internally.
+
+Use decimal-safe calculations for financial values. Never use binary floating-point arithmetic for monetary balances.
+
+Maintain an immutable execution and transaction history.
+
+---
+
+# PART 17 — BACKEND ARCHITECTURE
+
+Create the following backend services.
+
+1. Authentication service.
+2. User management service.
+3. Market data service.
+4. Instrument management service.
+5. Technical indicator service.
+6. AI analysis service.
+7. Signal generation service.
+8. Strategy management service.
+9. Risk management service.
+10. Order management service.
+11. Execution service.
+12. Paper trading service.
+13. Broker integration service.
+14. Portfolio service.
+15. Backtesting service.
+16. Notification service.
+17. Administrator service.
+18. Monitoring service.
+
+Separate business logic from API controllers.
+
+Use:
+- Service layer.
+- Repository layer.
+- Data validation layer.
+- Background workers.
+- Database transactions.
+- Structured logs.
+
+Implement a consistent error-handling system.
+
+---
+
+# PART 18 — API DOCUMENTATION
+
+Generate complete OpenAPI documentation.
+
+Organize API routes:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/markets
+/api/v1/instruments
+/api/v1/market-data
+/api/v1/ai
+/api/v1/signals
+/api/v1/strategies
+/api/v1/backtests
+/api/v1/trading
+/api/v1/orders
+/api/v1/positions
+/api/v1/portfolio
+/api/v1/risk
+/api/v1/paper
+/api/v1/brokers
+/api/v1/exchanges
+/api/v1/notifications
+/api/v1/admin
+/api/v1/system
+
+Implement authentication and permission checks on every protected endpoint.
+
+Use request IDs and idempotency keys.
+
+---
+
+# PART 19 — REAL-TIME INFRASTRUCTURE
+
+Implement WebSocket connections for:
+
+- Market prices.
+- Market candles.
+- AI signals.
+- Open positions.
+- Order events.
+- Bot status.
+- Portfolio updates.
+- Notifications.
+
+Implement:
+- Authentication for WebSockets.
+- Reconnection.
+- Heartbeats.
+- Subscription management.
+- Rate limits.
+- Message validation.
+
+Do not broadcast private trading data to unauthorized users.
+
+---
+
+# PART 20 — RELIABILITY AND FAULT TOLERANCE
+
+The application must continue operating when the user's browser closes.
+
+Implement:
+- Independent execution workers.
+- Persistent job queues.
+- Worker heartbeats.
+- Automatic reconnection.
+- Safe restart.
+- Broker reconciliation.
+- Retry policies.
+- Dead-letter queues.
+- Database backup.
+- Error monitoring.
+- Health checks.
+
+Use careful order state transitions.
+
+A network timeout must not automatically create a duplicate trade.
+
+Reconcile uncertain orders against the broker before retrying.
+
+---
+
+# PART 21 — TESTING AND QUALITY ASSURANCE
+
+Create:
+
+### Unit tests
+- Indicators.
+- Position sizing.
+- Currency conversion.
+- Risk calculations.
+- Order validation.
+- Portfolio calculations.
+- Strategy rules.
+
+### Integration tests
+- Database.
+- Authentication.
+- Market providers.
+- Broker adapters.
+- Paper execution.
+- Notification services.
+
+### End-to-end tests
+- Registration.
+- Login.
+- Market selection.
+- AI signal generation.
+- Strategy creation.
+- Manual paper trade.
+- Automated paper trade.
+- Closing positions.
+- Portfolio updates.
+- Administrator functions.
+
+### Security tests
+- Unauthorized access.
+- User isolation.
+- Invalid credentials.
+- API rate limits.
+- Credential leakage.
+- Duplicate requests.
+- Permission escalation.
+
+Do not mark features as complete until the relevant tests pass.
+
+---
+
+# PART 22 — DEPLOYMENT AND HOSTING
+
+Prepare the complete project for deployment.
+
+Required deliverables:
+
+- Frontend application.
+- Python backend.
+- PostgreSQL schema.
+- Redis configuration.
+- Trading worker.
+- Dockerfile.
+- Docker Compose.
+- Environment configuration.
+- Database migrations.
+- API documentation.
+- Test suite.
+- Deployment guide.
+- Backup guide.
+- Monitoring guide.
+
+Suggested production infrastructure:
+
+Frontend: Suitable React hosting.
+
+Backend: Persistent Python server.
+
+Database: Managed PostgreSQL.
+
+Cache and queues: Redis.
+
+Workers: Dedicated background execution service.
+
+Secrets: Secure environment or secrets manager.
+
+Monitoring: Application logs, metrics and alerts.
+
+Do not rely on temporary development sessions to operate continuous trading.
+
+---
+
+# PART 23 — FINANCIAL AND REGULATORY CONTROLS
+
+Build the product with configurable compliance requirements.
+
+Include:
+- User identity verification where required.
+- Account permissions.
+- Broker eligibility checks.
+- Trading jurisdiction configuration.
+- User consent.
+- Risk disclosures.
+- Audit logs.
+- Data retention.
+- Privacy controls.
+
+Do not represent TRADER 555 AI as a licensed broker or investment adviser.
+
+Before enabling live services, establish which jurisdictions, financial instruments and activities are legally permitted.
+
+Do not enable unauthorized account management, custody or money transfers.
+
+---
+
+# PART 24 — DEVELOPMENT PHASES
+
+Do not attempt to generate all components as disconnected code in one operation.
+
+Implement the project in controlled stages.
+
+### Phase 1: Foundation
+- Project structure.
+- Frontend.
+- Backend.
+- Database.
+- Authentication.
+- Main dashboard.
+
+### Phase 2: Market infrastructure
+- Five asset categories.
+- Instrument registry.
+- Market data adapters.
+- Historical data.
+- Real-time updates.
+
+### Phase 3: AI intelligence
+- Technical indicators.
+- Trend analysis.
+- Pattern recognition.
+- AI analysis.
+- Signal generation.
+
+### Phase 4: Risk management
+- Position sizing.
+- Exposure.
+- Drawdown.
+- Daily loss.
+- Emergency shutdown.
+
+### Phase 5: Paper trading
+- Paper accounts.
+- Simulated orders.
+- Positions.
+- Trade history.
+- P/L calculations.
+
+### Phase 6: Execution
+- Manual trading.
+- Automated trading.
+- Hybrid trading.
+- Order management.
+- Execution worker.
+
+### Phase 7: Strategy and testing
+- Strategy laboratory.
+- Backtesting.
+- Optimization.
+- Performance analytics.
+
+### Phase 8: Portfolio and administration
+- Multi-account management.
+- Portfolio analytics.
+- Notifications.
+- Admin dashboard.
+
+### Phase 9: Security and reliability
+- Security testing.
+- Recovery.
+- Monitoring.
+- Backups.
+- Worker reliability.
+
+### Phase 10: Deployment
+- Docker.
+- Hosting.
+- Database migration.
+- Production configuration.
+- Final acceptance tests.
+
+---
+
+# PART 25 — FINAL ACCEPTANCE REQUIREMENTS
+
+The final application must pass these tests.
+
+| Requirement | Expected result |
+|---|---|
+| User registration | Working |
+| Login and logout | Working |
+| Database | Persistent |
+| Five market categories | Available |
+| Market data | Provider-connected |
+| AI analysis | Functional |
+| Trading signals | Functional |
+| Automated mode | Functional in paper environment |
+| Manual mode | Functional in paper environment |
+| Hybrid mode | Functional in paper environment |
+| Strategy builder | Functional |
+| Backtesting | Functional |
+| Risk engine | Functional |
+| Paper trading | Functional |
+| Portfolio management | Functional |
+| Trade history | Persistent |
+| Admin dashboard | Functional |
+| Notifications | Functional |
+| Broker architecture | Implemented |
+| Security | Tested |
+| Deployment | Documented |
+
+Live execution is a separately authorized deployment stage.
+
+---
+
+# PART 26 — STRICT INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+You are acting as a complete software development team.
+
+Your responsibilities include:
+- Chief software architect.
+- Senior frontend developer.
+- Senior Python backend developer.
+- Database architect.
+- AI/ML engineer.
+- Financial systems engineer.
+- Cybersecurity engineer.
+- QA engineer.
+- DevOps engineer.
+
+You must create the actual implementation.
+
+### Do not produce:
+- A static HTML page.
+- A fake trading dashboard.
+- A frontend-only prototype.
+- Hardcoded market prices.
+- Fake AI predictions.
+- Fake broker connections.
+- Buttons that do nothing.
+- Nonfunctional forms.
+- Placeholder database operations.
+- Fake profitability statistics.
+
+### Required implementation behavior
+
+For every button:
+- Implement its real function.
+- Connect it to the backend.
+- Validate its inputs.
+- Show success or failure.
+- Update the application state.
+- Record relevant actions.
+
+For every page:
+- Implement the real data source.
+- Add loading states.
+- Add error handling.
+- Add empty states.
+- Add permission checks.
+
+For every trading operation:
+- Validate the account.
+- Validate the instrument.
+- Validate risk.
+- Record the order.
+- Track execution.
+- Update positions.
+- Update account balances.
+- Maintain the audit trail.
+
+### CONTINUOUS DEVELOPMENT RULE
+
+When you reach a context or output limit:
+
+1. Save the completed implementation.
+2. Record completed modules.
+3. Record incomplete modules.
+4. Record existing database tables.
+5. Record existing API routes.
+6. Record known errors.
+7. Continue from the exact stopping point.
+
+Never restart the entire project unnecessarily.
+
+Never delete completed modules to simplify development.
+
+Never replace functional backend code with static mock data.
+
+### FINAL DELIVERABLE
+
+Deliver a complete TRADER 555 AI software product containing:
+
+- Frontend.
+- Backend.
+- Database.
+- AI intelligence.
+- Five market modules.
+- Automated trading.
+- Manual trading.
+- Hybrid trading.
+- Paper trading.
+- Broker integration framework.
+- Risk management.
+- Strategy laboratory.
+- Backtesting.
+- Portfolio management.
+- User authentication.
+- Administrator dashboard.
+- Notifications.
+- Monitoring.
+- Security.
+- Testing.
+- Deployment.
+
+**THE FINAL GOAL: Build TRADER 555 AI as a real, reliable, secure, scalable multi-market trading platform that can analyze, test, simulate, execute and manage trading activities from one unified system.**
+
+Start with Phase 1 and continue until all phases are implemented and verified. Do not stop after creating the visual interface.
